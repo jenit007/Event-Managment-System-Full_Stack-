@@ -1,0 +1,161 @@
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+                    <div>
+                        <h1 class="text-2xl lg:text-3xl font-bold text-slate-800">Registrations</h1>
+                        <p class="text-slate-500 mt-1">Enroll participants into upcoming events.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    <!-- Registration Form -->
+                    <div class="xl:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sticky top-24">
+                            <h3 class="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-indigo-600"></i> New Registration
+                            </h3>
+                            
+                            <form id="registrationForm" class="space-y-5">
+                                <div>
+                                    <label for="eventSelect" class="block text-sm font-medium text-slate-700 mb-1.5">Select Event *</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-solid fa-calendar-alt"></i>
+                                        </div>
+                                        <select id="eventSelect" required
+                                            class="w-full rounded-lg border-slate-200 pl-10 pr-4 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 bg-slate-50 appearance-none cursor-pointer transition-colors">
+                                            <option value="" disabled selected>Choose an active event...</option>
+                                            <option value="1">Tech Conference 2026 (Oct 15)</option>
+                                            <option value="2">Design Workshop (Nov 02)</option>
+                                            <option value="3">Annual Marketing Meet (Dec 10)</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="participantSelect" class="block text-sm font-medium text-slate-700 mb-1.5">Select Participant *</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-solid fa-user"></i>
+                                        </div>
+                                        <select id="participantSelect" required
+                                            class="w-full rounded-lg border-slate-200 pl-10 pr-4 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 bg-slate-50 appearance-none cursor-pointer transition-colors">
+                                            <option value="" disabled selected>Search or browse participants...</option>
+                                            <option value="1024">Sarah Jenkins (s.jenkins@globex.com)</option>
+                                            <option value="1025">Michael Chen (m.chen@techflow.io)</option>
+                                            <option value="1026">Alicia Wright (alicia.w@email.com)</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-indigo-600 mt-2 text-right">
+                                        <a href="participants.html" class="hover:underline">Not listed? Add participant</a>
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <label for="regDate" class="block text-sm font-medium text-slate-700 mb-1.5">Registration Date</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-regular fa-calendar-check"></i>
+                                        </div>
+                                        <!-- Pre-filled with today's date using JS normally -->
+                                        <input type="date" id="regDate" value="2026-03-12" required readonly
+                                            class="w-full rounded-lg border-slate-200 pl-10 pr-3 py-2 text-sm text-slate-500 bg-slate-100 cursor-not-allowed">
+                                    </div>
+                                </div>
+
+                                <div class="pt-4 flex gap-3">
+                                    <button type="reset" class="w-1/3 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-700 font-medium hover:bg-slate-50 transition-colors">
+                                        Reset
+                                    </button>
+                                    <button type="submit" class="w-2/3 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors">
+                                        Register
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Registrations List -->
+                    <div class="xl:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 border-b border-slate-100">
+                                <div class="flex gap-4 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
+                                    <button class="px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-700 whitespace-nowrap">All Registrations</button>
+                                    <button class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">Active Events</button>
+                                    <button class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">Cancelled</button>
+                                </div>
+                                <div class="relative w-full sm:w-48 flex-shrink-0">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-search"></i>
+                                    </div>
+                                    <input type="text" placeholder="Search..." 
+                                        class="w-full rounded-lg border-slate-200 pl-10 pr-4 py-1.5 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 bg-slate-50 transition-colors">
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse min-w-[700px]">
+                                    <thead>
+                                        <tr class="bg-slate-50/50 text-slate-500 text-sm border-b border-slate-100">
+                                            <th class="py-4 px-6 font-medium">Reg ID</th>
+                                            <th class="py-4 px-6 font-medium">Participant Name</th>
+                                            <th class="py-4 px-6 font-medium">Event Name</th>
+                                            <th class="py-4 px-6 font-medium">Date Registered</th>
+                                            <th class="py-4 px-6 font-medium text-right">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-sm divide-y divide-slate-100">
+                                        <!-- Reg 1 -->
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="py-4 px-6 text-slate-500 font-mono text-xs">REG-9081</td>
+                                            <td class="py-4 px-6 font-medium text-slate-800">Sarah Jenkins</td>
+                                            <td class="py-4 px-6 text-indigo-600 hover:text-indigo-800 cursor-pointer">Tech Conference 2026</td>
+                                            <td class="py-4 px-6 text-slate-600">Mar 10, 2026</td>
+                                            <td class="py-4 px-6 text-right">
+                                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-emerald-100 text-emerald-700 border border-emerald-200">
+                                                    Registered
+                                                </span>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Reg 2 -->
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="py-4 px-6 text-slate-500 font-mono text-xs">REG-9082</td>
+                                            <td class="py-4 px-6 font-medium text-slate-800">Michael Chen</td>
+                                            <td class="py-4 px-6 text-indigo-600 hover:text-indigo-800 cursor-pointer">Tech Conference 2026</td>
+                                            <td class="py-4 px-6 text-slate-600">Mar 11, 2026</td>
+                                            <td class="py-4 px-6 text-right">
+                                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-emerald-100 text-emerald-700 border border-emerald-200">
+                                                    Registered
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- Reg 3 -->
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="py-4 px-6 text-slate-500 font-mono text-xs">REG-9083</td>
+                                            <td class="py-4 px-6 font-medium text-slate-800">Alicia Wright</td>
+                                            <td class="py-4 px-6 text-indigo-600 hover:text-indigo-800 cursor-pointer">Design Workshop</td>
+                                            <td class="py-4 px-6 text-slate-600">Mar 12, 2026</td>
+                                            <td class="py-4 px-6 text-right">
+                                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-rose-100 text-rose-700 border border-rose-200">
+                                                    Cancelled
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="p-4 border-t border-slate-100 text-center">
+                                <button class="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors">
+                                    Load More Registrations <i class="fa-solid fa-angle-down ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>

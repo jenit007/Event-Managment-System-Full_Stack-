@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EventX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js for Reports page -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <div class="flex">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-900 text-white min-h-screen flex flex-col fixed left-0 top-0 z-20 shadow-xl transition-transform duration-300" id="sidebar">
+            <div class="h-16 flex items-center justify-center border-b border-slate-800 px-6">
+                <a href="dashboard.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-calendar-check text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white group-hover:text-indigo-400 transition-colors">EventX</span>
+                </a>
+            </div>
+            <nav class="flex-1 py-6 flex flex-col h-full overflow-y-auto">
+                <ul class="space-y-1 flex-1 flex flex-col">
+                    
+                <li>
+                    <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-table-columns w-5 text-center"></i>
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="create-event.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-calendar-plus w-5 text-center"></i>
+                        <span class="font-medium">Create Event</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="manage-events.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-list-check w-5 text-center"></i>
+                        <span class="font-medium">Manage Events</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="participants.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-users w-5 text-center"></i>
+                        <span class="font-medium">Participants</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="registrations.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-clipboard-user w-5 text-center"></i>
+                        <span class="font-medium">Registrations</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-check w-5 text-center"></i>
+                        <span class="font-medium">Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="venues.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
+                        <span class="font-medium">Venues</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="event-details.html" class="flex items-center gap-3 px-6 py-3 bg-indigo-600/20 text-indigo-400 border-r-4 border-indigo-500 transition-colors">
+                        <i class="fa-solid fa-circle-info w-5 text-center"></i>
+                        <span class="font-medium">Event Details</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                        <span class="font-medium">Reports</span>
+                    </a>
+                </li>
+                <li class="mt-auto pt-6 border-t border-slate-800">
+                    <a href="index.html" class="flex items-center gap-3 px-6 py-3 text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket w-5 text-center"></i>
+                        <span class="font-medium">Logout</span>
+                    </a>
+                </li>
+                </ul>
+            </nav>
+        </aside>
+    
+        
+        <!-- Main Content -->
+        <div class="flex-1 lg:ml-64 min-h-screen flex flex-col transition-all duration-300" id="main-content">
+            <!-- Top Navbar -->
+            <header class="h-16 bg-white border-b border-slate-200 shadow-sm flex items-center justify-between px-4 lg:px-8 sticky top-0 z-10 transition-all">
+                <div class="flex items-center gap-4">
+                    <button class="lg:hidden text-slate-500 hover:text-indigo-600 transition-colors" id="sidebarToggle">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold text-slate-800 hidden sm:block">EventX System</h2>
+                </div>
+                
+                <div class="flex items-center gap-4 lg:gap-6">
+                    <button class="relative text-slate-400 hover:text-indigo-600 transition-colors">
+                        <i class="fa-regular fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 flex flex-col justify-center items-center text-[10px] text-white font-bold border-2 border-white">3</span>
+                    </button>
+                    
+                    <div class="flex items-center gap-3 pl-4 lg:pl-6 border-l border-slate-200 cursor-pointer group">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-sm font-semibold text-slate-700 group-hover:text-indigo-600 transition-colors">Admin User</p>
+                            <p class="text-xs text-slate-500">admin@eventx.com</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold shadow-sm group-hover:shadow transition-all group-hover:scale-105">
+                            AU
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-indigo-500 transition-colors hidden sm:block"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-4 lg:p-8">
+                <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 mb-2">
+                            <a href="manage-events.html" class="hover:text-indigo-600 transition-colors">Events</a>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            <span class="text-slate-700 font-medium">Tech Conference 2026</span>
+                        </div>
+                        <h1 class="text-2xl lg:text-3xl font-bold text-slate-800 flex items-center gap-3">
+                            Tech Conference 2026
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 align-middle">
+                                Active
+                            </span>
+                        </h1>
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <button class="flex-1 sm:flex-none px-4 py-2 border border-slate-200 bg-white text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm text-center">
+                            <i class="fa-solid fa-pen mr-1.5"></i> Edit
+                        </button>
+                        <button class="flex-1 sm:flex-none px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors text-center">
+                            <i class="fa-solid fa-plus mr-1.5"></i> Register User
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column: Details & Description -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Overview Card -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                            <h3 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">Event Overview</h3>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shadow-sm flex-shrink-0">
+                                        <i class="fa-regular fa-calendar"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-slate-500 font-medium mb-1">Date & Time</p>
+                                        <p class="font-bold text-slate-800">Oct 15, 2026</p>
+                                        <p class="text-sm text-slate-600">09:00 AM - 05:00 PM</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shadow-sm flex-shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-slate-500 font-medium mb-1">Venue</p>
+                                        <p class="font-bold text-slate-800">Grand Hall A</p>
+                                        <p class="text-sm text-slate-600">Main Building, 1st Floor</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shadow-sm flex-shrink-0">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-slate-500 font-medium mb-1">Organizer</p>
+                                        <p class="font-bold text-slate-800">Admin Team</p>
+                                        <p class="text-sm text-slate-600">admin@eventx.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shadow-sm flex-shrink-0">
+                                        <i class="fa-solid fa-hashtag"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-slate-500 font-medium mb-1">Event ID</p>
+                                        <p class="font-bold text-slate-800 font-mono">EVT-001</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800 mb-2">Description</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    The Annual Tech Conference brings together industry leaders, innovators, and enthusiasts to discuss the future of software development, artificial intelligence, and cloud architecture. The event features keynote speeches, interactive workshops, and networking sessions designed to foster collaboration and knowledge sharing.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Participants Table -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                                <h3 class="font-bold text-slate-800">Registered Participants List</h3>
+                                <div class="relative w-48 hidden sm:block">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-search text-xs"></i>
+                                    </div>
+                                    <input type="text" placeholder="Search..." 
+                                        class="w-full rounded-md border-slate-200 pl-8 pr-3 py-1 text-sm bg-white focus:ring-2 focus:ring-indigo-500 transition-colors border">
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse min-w-[500px]">
+                                    <thead>
+                                        <tr class="bg-white text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
+                                            <th class="py-3 px-6 font-medium">Name</th>
+                                            <th class="py-3 px-6 font-medium">Contact</th>
+                                            <th class="py-3 px-6 font-medium text-right">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-sm divide-y divide-slate-100">
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="py-3 px-6 font-medium text-slate-800">Sarah Jenkins</td>
+                                            <td class="py-3 px-6 text-slate-600">s.jenkins@globex.com</td>
+                                            <td class="py-3 px-6 text-right">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700 border border-emerald-200">
+                                                    Registered
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="py-3 px-6 font-medium text-slate-800">Michael Chen</td>
+                                            <td class="py-3 px-6 text-slate-600">m.chen@techflow.io</td>
+                                            <td class="py-3 px-6 text-right">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700 border border-emerald-200">
+                                                    Registered
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="py-3 px-6 font-medium text-slate-800">Emily Davis</td>
+                                            <td class="py-3 px-6 text-slate-600">edavis@mail.com</td>
+                                            <td class="py-3 px-6 text-right">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-rose-100 text-rose-700 border border-rose-200">
+                                                    Cancelled
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="py-3 px-6 font-medium text-slate-800">Robert Wilson</td>
+                                            <td class="py-3 px-6 text-slate-600">rwilson@outlook.com</td>
+                                            <td class="py-3 px-6 text-right">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700 border border-emerald-200">
+                                                    Registered
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="p-3 border-t border-slate-100 text-center bg-slate-50 mt-auto">
+                                <a href="registrations.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors">View All 450 Registrations</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Stats -->
+                    <div class="lg:col-span-1 space-y-8">
+                        <!-- Attendance Stats -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                            <h3 class="font-bold text-slate-800 mb-6 flex justify-between items-center">
+                                Attendance Summary
+                                <a href="attendance.html" class="text-xs text-indigo-600 font-medium hover:underline">Update</a>
+                            </h3>
+
+                            <div class="text-center mb-6">
+                                <span class="text-4xl font-black text-indigo-600 tracking-tight">450</span>
+                                <p class="text-sm font-medium text-slate-500 mt-1">Total Registered</p>
+                            </div>
+
+                            <div class="space-y-5">
+                                <!-- Capacity Bar -->
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="font-medium text-slate-700">Venue Capacity</span>
+                                        <span class="text-slate-500"><span class="font-bold text-slate-800">450</span> / 500</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-indigo-500 h-2.5 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Present Bar -->
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="font-medium text-slate-700 flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-emerald-500"></div> Present</span>
+                                        <span class="text-slate-500"><span class="font-bold text-slate-800">405</span> (90%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Absent Bar -->
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="font-medium text-slate-700 flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-rose-500"></div> Absent</span>
+                                        <span class="text-slate-500"><span class="font-bold text-slate-800">45</span> (10%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-rose-500 h-2.5 rounded-full" style="width: 10%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Schedule -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                            <h3 class="font-bold text-slate-800 mb-6">Agenda / Schedule</h3>
+                            
+                            <div class="relative border-l-2 border-slate-100 ml-3 space-y-6">
+                                <div class="relative pl-6">
+                                    <div class="absolute -left-[5px] top-1 w-[10px] h-[10px] rounded-full bg-indigo-500 ring-4 ring-white"></div>
+                                    <p class="text-xs font-bold text-indigo-600 mb-0.5">09:00 AM</p>
+                                    <p class="text-sm font-bold text-slate-800">Registration & Breakfast</p>
+                                    <p class="text-xs text-slate-500 mt-1">Lobby Area</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <div class="absolute -left-[5px] top-1 w-[10px] h-[10px] rounded-full bg-slate-300 ring-4 ring-white"></div>
+                                    <p class="text-xs font-bold text-slate-500 mb-0.5">10:00 AM</p>
+                                    <p class="text-sm font-bold text-slate-800">Keynote Speech</p>
+                                    <p class="text-xs text-slate-500 mt-1">Main Hall</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <div class="absolute -left-[5px] top-1 w-[10px] h-[10px] rounded-full bg-slate-300 ring-4 ring-white"></div>
+                                    <p class="text-xs font-bold text-slate-500 mb-0.5">12:30 PM</p>
+                                    <p class="text-sm font-bold text-slate-800">Networking Lunch</p>
+                                    <p class="text-xs text-slate-500 mt-1">Dining Pavilion</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <div class="absolute -left-[5px] top-1 w-[10px] h-[10px] rounded-full bg-slate-300 ring-4 ring-white"></div>
+                                    <p class="text-xs font-bold text-slate-500 mb-0.5">02:00 PM</p>
+                                    <p class="text-sm font-bold text-slate-800">Workshops & Panels</p>
+                                    <p class="text-xs text-slate-500 mt-1">Breakout Rooms</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Footer -->
+            <footer class="bg-white border-t border-slate-200 py-4 px-4 lg:px-8 mt-auto">
+                <p class="text-sm text-slate-500 text-center sm:text-left">&copy; 2026 EventX - Event Management System. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Layout interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.getElementById('sidebarToggle');
+            
+            // Initial setup for mobile
+            if (window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+            }
+            
+            if(toggle && sidebar) {
+                toggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('-translate-x-full');
+                });
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) {
+                    sidebar.classList.remove('-translate-x-full');
+                } else {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

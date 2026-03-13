@@ -1,0 +1,252 @@
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+                    <div>
+                        <h1 class="text-2xl lg:text-3xl font-bold text-slate-800">Analytics & Reports</h1>
+                        <p class="text-slate-500 mt-1">Visualize system data and monitor overall event performance.</p>
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <select class="px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-700 bg-white shadow-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="year">This Year</option>
+                            <option value="month">This Month</option>
+                            <option value="week">Past 7 Days</option>
+                            <option value="all">All Time</option>
+                        </select>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Export PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Summary Row -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 items-center justify-between text-center md:text-left md:flex">
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 mb-1">Avg. Attendance</p>
+                            <p class="text-2xl font-bold text-slate-800">86%</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto md:mx-0 mt-3 md:mt-0">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 items-center justify-between text-center md:text-left md:flex">
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 mb-1">Active Events</p>
+                            <p class="text-2xl font-bold text-slate-800">12</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto md:mx-0 mt-3 md:mt-0">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 items-center justify-between text-center md:text-left md:flex">
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 mb-1">Total Users</p>
+                            <p class="text-2xl font-bold text-slate-800">1,245</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center mx-auto md:mx-0 mt-3 md:mt-0">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 items-center justify-between text-center md:text-left md:flex">
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 mb-1">Peak Capacity</p>
+                            <p class="text-2xl font-bold text-slate-800">92%</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center mx-auto md:mx-0 mt-3 md:mt-0">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Container -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    
+                    <!-- Line/Bar Chart -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-slate-800">Event Participation Trends</h3>
+                            <button class="text-slate-400 hover:text-indigo-600"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        </div>
+                        <div class="relative h-[300px] w-full">
+                            <canvas id="participationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Pie/Doughnut Chart -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-slate-800">Overall Attendance Ratio</h3>
+                            <button class="text-slate-400 hover:text-indigo-600"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        </div>
+                        <div class="relative h-[300px] w-full flex items-center justify-center">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Horizontal Bar Chart for Popularity -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-slate-800">Most Popular Events</h3>
+                        <button class="text-sm font-medium text-indigo-600 hover:text-indigo-700">View All Data</button>
+                    </div>
+                    <div class="relative h-[350px] w-full">
+                        <canvas id="popularEventsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart Initialization Script -->
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // Global Defaults
+                        Chart.defaults.font.family = "'Inter', sans-serif";
+                        Chart.defaults.color = '#64748b'; // slate-500
+                        
+                        // 1. Participation Trend Chart (Bar)
+                        const ctx1 = document.getElementById('participationChart').getContext('2d');
+                        
+                        // Create gradient for bars
+                        const gradientBlue = ctx1.createLinearGradient(0, 0, 0, 300);
+                        gradientBlue.addColorStop(0, '#4f46e5'); // indigo-600
+                        gradientBlue.addColorStop(1, '#818cf8'); // indigo-400
+                        
+                        new Chart(ctx1, {
+                            type: 'bar',
+                            data: {
+                                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                                datasets: [{
+                                    label: 'Registrations',
+                                    data: [150, 230, 280, 190, 340, 420],
+                                    backgroundColor: gradientBlue,
+                                    borderRadius: 6,
+                                    borderSkipped: false,
+                                    barPercentage: 0.6
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        backgroundColor: '#1e293b',
+                                        padding: 12,
+                                        cornerRadius: 8,
+                                        displayColors: false,
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        grid: { color: '#f1f5f9', drawBorder: false },
+                                        border: { display: false }
+                                    },
+                                    x: {
+                                        grid: { display: false },
+                                        border: { display: false }
+                                    }
+                                }
+                            }
+                        });
+
+                        // 2. Attendance Doughnut Chart
+                        const ctx2 = document.getElementById('attendanceChart').getContext('2d');
+                        new Chart(ctx2, {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Present', 'Absent', 'Cancelled'],
+                                datasets: [{
+                                    data: [75, 15, 10],
+                                    backgroundColor: [
+                                        '#10b981', // emerald-500
+                                        '#f43f5e', // rose-500
+                                        '#cbd5e1'  // slate-300
+                                    ],
+                                    borderWidth: 0,
+                                    hoverOffset: 4
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                cutout: '75%',
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                        labels: { usePointStyle: true, padding: 20 }
+                                    },
+                                    tooltip: {
+                                        backgroundColor: '#1e293b',
+                                        padding: 12,
+                                        cornerRadius: 8,
+                                    }
+                                }
+                            },
+                            plugins: [{
+                                id: 'textCenter',
+                                beforeDraw: function(chart) {
+                                    var width = chart.width, height = chart.height, ctx = chart.ctx;
+                                    ctx.restore();
+                                    ctx.font = "bold 2rem Inter";
+                                    ctx.textBaseline = "middle";
+                                    ctx.fillStyle = "#1e293b";
+                                    var text = "75%",
+                                        textX = Math.round((width - ctx.measureText(text).width) / 2),
+                                        textY = height / 2 - 15;
+                                    ctx.fillText(text, textX, textY);
+                                    
+                                    ctx.font = "normal 0.875rem Inter";
+                                    ctx.fillStyle = "#64748b";
+                                    var text2 = "Attendance rate",
+                                        text2X = Math.round((width - ctx.measureText(text2).width) / 2),
+                                        text2Y = height / 2 + 10;
+                                    ctx.fillText(text2, text2X, text2Y);
+                                    ctx.save();
+                                }
+                            }]
+                        });
+
+                        // 3. Popular Events Horizontal Bar Chart
+                        const ctx3 = document.getElementById('popularEventsChart').getContext('2d');
+                        new Chart(ctx3, {
+                            type: 'bar',
+                            data: {
+                                labels: ['Tech Conference 2026', 'AI Summit', 'Design Workshop layout', 'Marketing Meet', 'DevOps Day'],
+                                datasets: [{
+                                    label: 'Registrations',
+                                    data: [450, 380, 290, 210, 185],
+                                    backgroundColor: '#8b5cf6', // purple-500
+                                    borderRadius: 4,
+                                    barPercentage: 0.5
+                                }]
+                            },
+                            options: {
+                                indexAxis: 'y', // Makes it horizontal
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        backgroundColor: '#1e293b',
+                                        padding: 12,
+                                        cornerRadius: 8,
+                                    }
+                                },
+                                scales: {
+                                    x: {
+                                        beginAtZero: true,
+                                        grid: { color: '#f1f5f9', drawBorder: false },
+                                        border: { display: false }
+                                    },
+                                    y: {
+                                        grid: { display: false },
+                                        border: { display: false },
+                                        ticks: {
+                                            font: { weight: 'bold' },
+                                            color: '#334155'
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    });
+                </script>

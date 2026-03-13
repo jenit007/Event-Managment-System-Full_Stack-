@@ -1,0 +1,214 @@
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+                    <div>
+                        <h1 class="text-2xl lg:text-3xl font-bold text-slate-800">Participants</h1>
+                        <p class="text-slate-500 mt-1">Manage attendees and their personal information.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    <!-- Add Participant Form -->
+                    <div class="xl:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sticky top-24">
+                            <h3 class="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-indigo-600"></i> Add New Participant
+                            </h3>
+                            
+                            <form id="addParticipantForm" class="space-y-5">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="firstName" class="block text-sm font-medium text-slate-700 mb-1.5">First Name *</label>
+                                        <input type="text" id="firstName" required
+                                            class="w-full rounded-lg border-slate-200 px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors"
+                                            placeholder="John">
+                                    </div>
+                                    <div>
+                                        <label for="lastName" class="block text-sm font-medium text-slate-700 mb-1.5">Last Name *</label>
+                                        <input type="text" id="lastName" required
+                                            class="w-full rounded-lg border-slate-200 px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors"
+                                            placeholder="Doe">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email Address *</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-regular fa-envelope"></i>
+                                        </div>
+                                        <input type="email" id="email" required
+                                            class="w-full rounded-lg border-slate-200 pl-10 pr-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors"
+                                            placeholder="john.doe@example.com">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="mobile" class="block text-sm font-medium text-slate-700 mb-1.5">Mobile Number</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <input type="tel" id="mobile"
+                                            class="w-full rounded-lg border-slate-200 pl-10 pr-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors"
+                                            placeholder="+1 (555) 000-0000">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="organization" class="block text-sm font-medium text-slate-700 mb-1.5">Organization / Company</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-regular fa-building"></i>
+                                        </div>
+                                        <input type="text" id="organization"
+                                            class="w-full rounded-lg border-slate-200 pl-10 pr-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors"
+                                            placeholder="Tech Corp Inc.">
+                                    </div>
+                                </div>
+
+                                <div class="pt-4 flex gap-3">
+                                    <button type="reset" class="w-1/3 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-700 font-medium hover:bg-slate-50 transition-colors">
+                                        Reset
+                                    </button>
+                                    <button type="submit" class="w-2/3 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors">
+                                        Add Participant
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Participants List -->
+                    <div class="xl:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                                <h3 class="text-lg font-bold text-slate-800">Directory</h3>
+                                <div class="relative w-full sm:w-64">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-search"></i>
+                                    </div>
+                                    <input type="text" placeholder="Search participants..." 
+                                        class="w-full rounded-lg border-slate-200 pl-10 pr-4 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 bg-slate-50 transition-colors">
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse min-w-[600px]">
+                                    <thead>
+                                        <tr class="bg-slate-50/50 text-slate-500 text-sm border-b border-slate-100">
+                                            <th class="py-4 px-6 font-medium">Participant</th>
+                                            <th class="py-4 px-6 font-medium">Contact Summary</th>
+                                            <th class="py-4 px-6 font-medium text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-sm divide-y divide-slate-100">
+                                        <!-- User 1 -->
+                                        <tr class="hover:bg-slate-50 transition-colors group">
+                                            <td class="py-4 px-6">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                                                        SJ
+                                                    </div>
+                                                    <div>
+                                                        <p class="font-bold text-slate-800">Sarah Jenkins</p>
+                                                        <p class="text-xs text-slate-500">ID: PAR-1024</p>
+                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 mt-1">Globex Corp</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-6">
+                                                <div class="space-y-1">
+                                                    <p class="text-slate-600 flex items-center gap-2"><i class="fa-regular fa-envelope text-slate-400 w-4"></i> s.jenkins@globex.com</p>
+                                                    <p class="text-slate-600 flex items-center gap-2"><i class="fa-solid fa-phone text-slate-400 w-4"></i> +1 (555) 123-4567</p>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-6 text-right">
+                                                <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                    <button class="w-8 h-8 rounded bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-600 flex items-center justify-center transition-colors tooltip-trigger" title="Edit">
+                                                        <i class="fa-solid fa-pen text-xs"></i>
+                                                    </button>
+                                                    <button class="w-8 h-8 rounded bg-slate-100 text-slate-500 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center transition-colors tooltip-trigger" title="Delete">
+                                                        <i class="fa-solid fa-trash text-xs"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- User 2 -->
+                                        <tr class="hover:bg-slate-50 transition-colors group">
+                                            <td class="py-4 px-6">
+                                                <div class="flex items-center gap-3">
+                                                    <img src="https://ui-avatars.com/api/?name=Michael+Chen&background=0D8ABC&color=fff" alt="Michael Chen" class="w-10 h-10 rounded-full shadow-sm">
+                                                    <div>
+                                                        <p class="font-bold text-slate-800">Michael Chen</p>
+                                                        <p class="text-xs text-slate-500">ID: PAR-1025</p>
+                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 mt-1">TechFlow Inc</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-6">
+                                                <div class="space-y-1">
+                                                    <p class="text-slate-600 flex items-center gap-2"><i class="fa-regular fa-envelope text-slate-400 w-4"></i> m.chen@techflow.io</p>
+                                                    <p class="text-slate-600 flex items-center gap-2"><i class="fa-solid fa-phone text-slate-400 w-4"></i> +1 (555) 987-6543</p>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-6 text-right">
+                                                <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                    <button class="w-8 h-8 rounded bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-600 flex items-center justify-center transition-colors tooltip-trigger" title="Edit">
+                                                        <i class="fa-solid fa-pen text-xs"></i>
+                                                    </button>
+                                                    <button class="w-8 h-8 rounded bg-slate-100 text-slate-500 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center transition-colors tooltip-trigger" title="Delete">
+                                                        <i class="fa-solid fa-trash text-xs"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- User 3 -->
+                                        <tr class="hover:bg-slate-50 transition-colors group">
+                                            <td class="py-4 px-6">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm shadow-sm">
+                                                        AW
+                                                    </div>
+                                                    <div>
+                                                        <p class="font-bold text-slate-800">Alicia Wright</p>
+                                                        <p class="text-xs text-slate-500">ID: PAR-1026</p>
+                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 mt-1">Freelance</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-6">
+                                                <div class="space-y-1">
+                                                    <p class="text-slate-600 flex items-center gap-2"><i class="fa-regular fa-envelope text-slate-400 w-4"></i> alicia.w@email.com</p>
+                                                    <p class="text-slate-400 text-xs italic">No phone provided</p>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-6 text-right">
+                                                <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                    <button class="w-8 h-8 rounded bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-600 flex items-center justify-center transition-colors tooltip-trigger" title="Edit">
+                                                        <i class="fa-solid fa-pen text-xs"></i>
+                                                    </button>
+                                                    <button class="w-8 h-8 rounded bg-slate-100 text-slate-500 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center transition-colors tooltip-trigger" title="Delete">
+                                                        <i class="fa-solid fa-trash text-xs"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Pagination -->
+                            <div class="p-4 border-t border-slate-100 flex items-center justify-between text-sm text-slate-500">
+                                <p>Showing 1 to 3 of 120</p>
+                                <div class="flex gap-1">
+                                    <button class="px-2 py-1 border border-slate-200 rounded text-slate-400 cursor-not-allowed text-xs">&lt;</button>
+                                    <button class="px-2 py-1 bg-indigo-600 text-white rounded text-xs">1</button>
+                                    <button class="px-2 py-1 border border-slate-200 hover:bg-slate-50 rounded text-xs transition-colors">2</button>
+                                    <button class="px-2 py-1 border border-slate-200 hover:bg-slate-50 rounded text-xs transition-colors">&gt;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>

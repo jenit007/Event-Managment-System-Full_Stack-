@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - EventX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js for Reports page -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <div class="flex">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-900 text-white min-h-screen flex flex-col fixed left-0 top-0 z-20 shadow-xl transition-transform duration-300" id="sidebar">
+            <div class="h-16 flex items-center justify-center border-b border-slate-800 px-6">
+                <a href="dashboard.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-calendar-check text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white group-hover:text-indigo-400 transition-colors">EventX</span>
+                </a>
+            </div>
+            <nav class="flex-1 py-6 flex flex-col h-full overflow-y-auto">
+                <ul class="space-y-1 flex-1 flex flex-col">
+                    
+                <li>
+                    <a href="dashboard.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-table-columns w-5 text-center"></i>
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="create-event.html" class="flex items-center gap-3 px-6 py-3 bg-indigo-600/20 text-indigo-400 border-r-4 border-indigo-500 transition-colors">
+                        <i class="fa-solid fa-calendar-plus w-5 text-center"></i>
+                        <span class="font-medium">Create Event</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="manage-events.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-list-check w-5 text-center"></i>
+                        <span class="font-medium">Manage Events</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="participants.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-users w-5 text-center"></i>
+                        <span class="font-medium">Participants</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="registrations.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-clipboard-user w-5 text-center"></i>
+                        <span class="font-medium">Registrations</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-check w-5 text-center"></i>
+                        <span class="font-medium">Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="venues.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
+                        <span class="font-medium">Venues</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="event-details.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-circle-info w-5 text-center"></i>
+                        <span class="font-medium">Event Details</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                        <span class="font-medium">Reports</span>
+                    </a>
+                </li>
+                <li class="mt-auto pt-6 border-t border-slate-800">
+                    <a href="index.html" class="flex items-center gap-3 px-6 py-3 text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket w-5 text-center"></i>
+                        <span class="font-medium">Logout</span>
+                    </a>
+                </li>
+                </ul>
+            </nav>
+        </aside>
+    
+        
+        <!-- Main Content -->
+        <div class="flex-1 lg:ml-64 min-h-screen flex flex-col transition-all duration-300" id="main-content">
+            <!-- Top Navbar -->
+            <header class="h-16 bg-white border-b border-slate-200 shadow-sm flex items-center justify-between px-4 lg:px-8 sticky top-0 z-10 transition-all">
+                <div class="flex items-center gap-4">
+                    <button class="lg:hidden text-slate-500 hover:text-indigo-600 transition-colors" id="sidebarToggle">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold text-slate-800 hidden sm:block">EventX System</h2>
+                </div>
+                
+                <div class="flex items-center gap-4 lg:gap-6">
+                    <button class="relative text-slate-400 hover:text-indigo-600 transition-colors">
+                        <i class="fa-regular fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 flex flex-col justify-center items-center text-[10px] text-white font-bold border-2 border-white">3</span>
+                    </button>
+                    
+                    <div class="flex items-center gap-3 pl-4 lg:pl-6 border-l border-slate-200 cursor-pointer group">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-sm font-semibold text-slate-700 group-hover:text-indigo-600 transition-colors">Admin User</p>
+                            <p class="text-xs text-slate-500">admin@eventx.com</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold shadow-sm group-hover:shadow transition-all group-hover:scale-105">
+                            AU
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-indigo-500 transition-colors hidden sm:block"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-4 lg:p-8">
+                <div class="mb-8">
+                    <h1 class="text-2xl lg:text-3xl font-bold text-slate-800">Create New Event</h1>
+                    <p class="text-slate-500 mt-1">Fill out the details below to schedule a new event in the system.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="p-6 lg:p-8">
+                        <form id="createEventForm" class="space-y-8" action="manage-events.html" method="GET">
+                            
+                            <!-- Section: Basic Details -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">1</span>
+                                    Basic Information
+                                </h3>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ml-0 md:ml-10">
+                                    <div class="md:col-span-2">
+                                        <label for="eventName" class="block text-sm font-medium text-slate-700 mb-2">Event Name <span class="text-rose-500">*</span></label>
+                                        <input type="text" id="eventName" name="eventName" required
+                                            class="w-full rounded-xl border-slate-200 px-4 py-3 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors"
+                                            placeholder="e.g. Annual Tech Conference 2026">
+                                    </div>
+
+                                    <div>
+                                        <label for="eventDate" class="block text-sm font-medium text-slate-700 mb-2">Event Date <span class="text-rose-500">*</span></label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                                <i class="fa-regular fa-calendar"></i>
+                                            </div>
+                                            <input type="date" id="eventDate" name="eventDate" required
+                                                class="w-full rounded-xl border-slate-200 pl-11 pr-4 py-3 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="eventTime" class="block text-sm font-medium text-slate-700 mb-2">Event Time <span class="text-rose-500">*</span></label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                                <i class="fa-regular fa-clock"></i>
+                                            </div>
+                                            <input type="time" id="eventTime" name="eventTime" required
+                                                class="w-full rounded-xl border-slate-200 pl-11 pr-4 py-3 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr class="border-slate-100">
+
+                            <!-- Section: Location & Description -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">2</span>
+                                    Location & Details
+                                </h3>
+                                
+                                <div class="grid grid-cols-1 gap-6 ml-0 md:ml-10">
+                                    <div>
+                                        <label for="venue" class="block text-sm font-medium text-slate-700 mb-2">Venue <span class="text-rose-500">*</span></label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                                <i class="fa-solid fa-location-dot"></i>
+                                            </div>
+                                            <select id="venue" name="venue" required
+                                                class="w-full rounded-xl border-slate-200 pl-11 pr-4 py-3 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 appearance-none cursor-pointer transition-colors">
+                                                <option value="" disabled selected>Select a venue...</option>
+                                                <option value="1">Grand Hall A (Cap: 500)</option>
+                                                <option value="2">Conference Room B (Cap: 50)</option>
+                                                <option value="3">Studio 4 (Cap: 120)</option>
+                                                <option value="4">Main Auditorium (Cap: 1000)</option>
+                                            </select>
+                                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
+                                                <i class="fa-solid fa-chevron-down text-sm"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="description" class="block text-sm font-medium text-slate-700 mb-2">Event Description</label>
+                                        <textarea id="description" name="description" rows="4"
+                                            class="w-full rounded-xl border-slate-200 px-4 py-3 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition-colors"
+                                            placeholder="Provide a brief description of the event, itinerary, or any special instructions for participants..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="border-slate-100">
+
+                            <!-- Section: Admin Info -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">3</span>
+                                    Administrative
+                                </h3>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ml-0 md:ml-10">
+                                    <div>
+                                        <label for="adminId" class="block text-sm font-medium text-slate-700 mb-2">Assigned Admin ID</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                                <i class="fa-solid fa-id-badge"></i>
+                                            </div>
+                                            <input type="text" id="adminId" name="adminId" value="ADM-7842" readonly
+                                                class="w-full rounded-xl border-slate-200 pl-11 pr-4 py-3 text-slate-500 bg-slate-100 cursor-not-allowed font-mono text-sm">
+                                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-emerald-500">
+                                                <i class="fa-solid fa-check-circle"></i>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-2">Auto-filled based on your current session.</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-2">Event Status</label>
+                                        <div class="flex gap-4">
+                                            <label class="flex items-center gap-2 cursor-pointer">
+                                                <input type="radio" name="status" value="active" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" checked>
+                                                <span class="text-sm text-slate-700">Active</span>
+                                            </label>
+                                            <label class="flex items-center gap-2 cursor-pointer">
+                                                <input type="radio" name="status" value="draft" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                                                <span class="text-sm text-slate-700">Draft</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-4 justify-end items-center">
+                                <p class="text-sm text-slate-500 mr-auto hidden sm:block"><i class="fa-solid fa-circle-info mr-1"></i> Form auto-saves drafts locally.</p>
+                                <button type="button" onclick="window.location.href='dashboard.html'" 
+                                    class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition-colors">
+                                    Cancel
+                                </button>
+                                <button type="submit" id="submitBtn"
+                                    class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 shadow-sm shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+                                    <span>Create Event</span> <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Success Toast (Hidden by default) -->
+                <div id="successToast" class="fixed bottom-8 right-8 bg-emerald-600 text-white px-6 py-4 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-[150%] transition-transform duration-300 z-50">
+                    <i class="fa-solid fa-circle-check text-xl"></i>
+                    <div>
+                        <h4 class="font-bold text-sm">Success!</h4>
+                        <p class="text-xs text-emerald-100">Event created successfully.</p>
+                    </div>
+                </div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const form = document.getElementById('createEventForm');
+                        const submitBtn = document.getElementById('submitBtn');
+                        const toast = document.getElementById('successToast');
+
+                        if(form) {
+                            form.addEventListener('submit', (e) => {
+                                // Prevent default for demonstration
+                                e.preventDefault();
+                                
+                                // Simple validation check
+                                if(form.checkValidity()) {
+                                    // Loading state
+                                    const originalText = submitBtn.innerHTML;
+                                    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+                                    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                                    
+                                    // Simulate API call
+                                    setTimeout(() => {
+                                        // Show toast
+                                        toast.classList.remove('translate-y-[150%]');
+                                        
+                                        // Reset button
+                                        submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Created';
+                                        submitBtn.classList.replace('bg-indigo-600', 'bg-emerald-600');
+                                        submitBtn.classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-700');
+                                        
+                                        // Hide toast and redirect after delay
+                                        setTimeout(() => {
+                                            toast.classList.add('translate-y-[150%]');
+                                            window.location.href = 'manage-events.html';
+                                        }, 1500);
+                                        
+                                    }, 1000);
+                                }
+                            });
+                        }
+                    });
+                </script>
+            </main>
+            
+            <!-- Footer -->
+            <footer class="bg-white border-t border-slate-200 py-4 px-4 lg:px-8 mt-auto">
+                <p class="text-sm text-slate-500 text-center sm:text-left">&copy; 2026 EventX - Event Management System. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Layout interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.getElementById('sidebarToggle');
+            
+            // Initial setup for mobile
+            if (window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+            }
+            
+            if(toggle && sidebar) {
+                toggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('-translate-x-full');
+                });
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) {
+                    sidebar.classList.remove('-translate-x-full');
+                } else {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
